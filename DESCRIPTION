@@ -1,19 +1,21 @@
 Package: MatrixOps
-Date: 2023-06-13
-Title: Matrix Operations
-Version: 0.0.3
-Authors@R: person("Zachary", "McCaw", email = "zmccaw@alumni.harvard.edu", role = c("aut", "cre"))
-Description: Matrix operations implemented through Rcpp. 
-Depends: R (>= 3.4.0)
+Title: Fast Matrix Operations via RcppArmadillo
+Version: 0.0.4
+Date: 2026-03-02
+Author: Zachary McCaw [aut, cre]
+Maintainer: Zachary McCaw <zmccaw@alumni.harvard.edu>
+Description: Efficient matrix operations implemented in C++ using Rcpp and
+    Armadillo. Provides determinant, inverse, inner/outer products, quadratic
+    form, trace, Schur complement, covariance/correlation, eigenvalues for
+    symmetric matrices, Lp norms, numerically stable log-sum-exp, and OLS/WLS
+    linear regression.
 License: GPL-3
+URL: https://github.com/zrmccaw/MatrixOps
+BugReports: https://github.com/zrmccaw/MatrixOps/issues
+Depends: R (>= 3.4.0)
+Imports: Rcpp (>= 0.12.0)
+LinkingTo: Rcpp, RcppArmadillo
+Suggests: testthat (>= 3.0.0), withr
 Encoding: UTF-8
-LinkingTo:
-	Rcpp,
-	RcppArmadillo
-Imports:
-	Rcpp
-RoxygenNote: 7.1.2
-Suggests:
-	testthat (>= 3.0.0),
-	withr
+RoxygenNote: 7.3.3
 Config/testthat/edition: 3

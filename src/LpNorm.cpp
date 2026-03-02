@@ -1,19 +1,19 @@
 // [[Rcpp::depends(RcppArmadillo)]]
 #include <RcppArmadillo.h>
 
-//' Lp Norm
+//' Lp norm of a vector
 //'
-//' Calculates the Lp norm of a vector
-//' 
-//' @param x Jx1 numeric vector.
-//' @param p scalar power. 
+//' Computes the Lp norm \eqn{(\sum_i |x_i|^p)^{1/p}} for \eqn{p \ge 1}.
 //'
-//' @return Scalar norm.
-//' @export 
+//' @param x Numeric vector.
+//' @param p Order of the norm (default 2, Euclidean).
+//' @return Scalar (non-negative).
+//' @export
 // [[Rcpp::export]]
-SEXP Norm(const arma::vec x, const int p=2){
-	// Norm
-	const double L = arma::norm(x,p);
-	// Export
-	return Rcpp::wrap(L);
+SEXP Norm(const arma::vec x, const int p = 2) {
+  if (p < 1) {
+    Rcpp::stop("Norm order p must be >= 1 (p = %d).", p);
+  }
+  const double L = arma::norm(x, p);
+  return Rcpp::wrap(L);
 }

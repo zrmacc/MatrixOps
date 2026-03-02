@@ -1,31 +1,67 @@
 ---
-title: "README"
-author: "Zachary McCaw"
-date: "`r Sys.Date()`"
-output: 
-  html_document: 
-    keep_md: TRUE
---- 
+output:
+  github_document
+---
 
-# Matrix Operations
+# MatrixOps: Fast Matrix Operations via RcppArmadillo
+
+[![R-CMD-check](https://github.com/zrmacc/MatrixOps/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/zrmacc/MatrixOps/actions/workflows/R-CMD-check.yaml)
 
 Zachary R. McCaw <br>
-Updated: 2023-06-13
+Updated: 2026-03-02
 
-```{r global_options, include=FALSE}
-knitr::opts_chunk$set(cache = TRUE)
+Efficient matrix operations implemented in C++ using Rcpp and Armadillo. Useful for linear algebra, regression, and numerically stable computations.
+
+## Installation
+
+```{r install, eval = FALSE}
+install.packages("MatrixOps")  # from CRAN when available
+# Or from source:
+# devtools::install_github("zrmccaw/MatrixOps")
 ```
-
 
 ## Linear regression
 
-```{r, cahce=TRUE}
+`FitOLS` and `FitWLS` match R’s `lm()` with (weighted) least squares:
+
+```{r linear-regression, cache = TRUE}
 set.seed(1010)
 n <- 1e4
 x <- data.matrix(stats::rnorm(n))
 y <- stats::rnorm(n)
+
+# Compare with base R
+fit_lm <- stats::lm(y ~ x)
+fit_pkg <- MatrixOps::FitOLS(y, cbind(1, x))
+
+# Coefficients and standard errors agree
+all.equal(as.numeric(fit_pkg$beta), unname(coef(fit_lm)))
+all.equal(as.numeric(fit_pkg$se), summary(fit_lm)$coefficients[, "Std. Error"])
+```
+
+For timing comparisons (optional, requires the **microbenchmark** package):
+
+```{r benchmark, eval = FALSE}
 microbenchmark::microbenchmark(
   stats::lm(y ~ x),
-  MatrixOps::FitOLS(y, x)
+  MatrixOps::FitOLS(y, cbind(1, x))
 )
+```
+
+## Other examples
+
+```{r other-ops, cache = TRUE}
+# Determinant and log-determinant
+A <- matrix(c(2, 1, 1, 2), 2, 2)
+MatrixOps::MatDet(A)
+MatrixOps::MatDet(A, logDet = TRUE)
+
+# Trace and eigenvalues
+MatrixOps::Tr(A)
+MatrixOps::EigSym(A)
+
+# Log-sum-exp (numerically stable)
+x <- c(1000, 1001, 1002)
+MatrixOps::LogSumExp(x)
+log(sum(exp(x)))  # prone to overflow without stabilization
 ```

@@ -2,18 +2,22 @@
 % Please edit documentation in R/RcppExports.R
 \name{LogSumExp}
 \alias{LogSumExp}
-\title{Log Sum Exp}
+\title{Log-sum-exp and cumulative log-sum-exp}
 \usage{
 LogSumExp(x, cum = FALSE)
 }
 \arguments{
-\item{x}{Jx1 numeric vector.}
+\item{x}{Numeric vector.}
 
-\item{cum}{Return the cumulative sum vector?}
+\item{cum}{If \code{TRUE}, return the cumulative log-sum-exp vector;
+otherwise return the scalar log-sum-exp.}
 }
 \value{
-Jx1 cumulative log sum exp vector.
+If \code{cum} is \code{FALSE}, a length-one numeric; otherwise
+  a vector of the same length as \code{x} (after sorting).
 }
 \description{
-Calculates the Jx1 log sum exp vector.
+Computes \eqn{\log(\sum_j \exp(x_j))} in a numerically stable way.
+If \code{cum} is \code{TRUE}, returns the cumulative log-sum-exp over
+the sorted (descending) values.
 }

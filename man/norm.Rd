@@ -2,18 +2,18 @@
 % Please edit documentation in R/RcppExports.R
 \name{Norm}
 \alias{Norm}
-\title{Lp Norm}
+\title{Lp norm of a vector}
 \usage{
 Norm(x, p = 2L)
 }
 \arguments{
-\item{x}{Jx1 numeric vector.}
+\item{x}{Numeric vector.}
 
-\item{p}{scalar power.}
+\item{p}{Order of the norm (default 2, Euclidean).}
 }
 \value{
-Scalar norm.
+Scalar (non-negative).
 }
 \description{
-Calculates the Lp norm of a vector
+Computes the Lp norm \eqn{(\sum_i |x_i|^p)^{1/p}} for \eqn{p \ge 1}.
 }

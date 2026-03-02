@@ -2,20 +2,23 @@
 % Please edit documentation in R/RcppExports.R
 \name{MatCov}
 \alias{MatCov}
-\title{Covariance}
+\title{Covariance and correlation between matrix columns}
 \usage{
 MatCov(A, B, corMat = FALSE)
 }
 \arguments{
-\item{A}{NxP matrix.}
+\item{A}{NxP numeric matrix.}
 
-\item{B}{NxQ matrix.}
+\item{B}{NxQ numeric matrix (same number of rows as \code{A}).}
 
-\item{corMat}{Return correlation matrix?}
+\item{corMat}{If \code{TRUE}, return the cross-correlation matrix;
+otherwise return the cross-covariance matrix.}
 }
 \value{
-Numeric matrix.
+PxQ numeric matrix of covariances or correlations.
 }
 \description{
-Calculates the correlation between two vectors.
+Computes the cross-covariance (or cross-correlation) between columns of
+\code{A} and columns of \code{B}. Rows are observations; columns are
+variables.
 }

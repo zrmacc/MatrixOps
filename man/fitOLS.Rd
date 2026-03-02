@@ -12,7 +12,8 @@ FitOLS(y, X)
 \item{X}{NxP Numeric matrix.}
 }
 \value{
-List of model components.
+List with elements \code{beta}, \code{info}, \code{resid}, \code{se},
+  \code{sigma2}, \code{yhat}.
 }
 \description{
 Fits the standard OLS model.

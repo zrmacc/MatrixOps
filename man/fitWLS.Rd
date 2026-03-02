@@ -11,15 +11,15 @@ FitWLS(y, X, w)
 
 \item{X}{NxP Design matrix.}
 
-\item{w}{Nx1 Weight vector.}
+\item{w}{Nx1 Weight vector (positive).}
 }
 \value{
-List of model components.
+List with elements \code{beta}, \code{info}, \code{resid}, \code{se},
+  \code{sigma2}, \code{yhat}.
 }
 \description{
-Fits the following weighted least squares model: 
-\eqn{y_{i}=x_{i}'\beta+\epsilon_{i}}. Here, the subject-specific residual is
-normally distributed with mean zero and variance \eqn{\sigma^{2}/w_{i}}.
-\eqn{w_{i}} is a known, subject-specific weight, and \eqn{\sigma} is a
-common scale parameter.
+Fits the weighted least squares model \eqn{y_{i}=x_{i}'\beta+\epsilon_{i}},
+where the residual is normally distributed with mean zero and variance
+\eqn{\sigma^{2}/w_{i}}. \eqn{w_{i}} is a known weight and \eqn{\sigma} is
+a common scale parameter.
 }

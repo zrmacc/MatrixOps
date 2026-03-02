@@ -2,16 +2,16 @@
 % Please edit documentation in R/RcppExports.R
 \name{EigSym}
 \alias{EigSym}
-\title{Eigenvalues of Symmetric Matrix.}
+\title{Eigenvalues of symmetric matrix}
 \usage{
 EigSym(A)
 }
 \arguments{
-\item{A}{symmetric matrix.}
+\item{A}{Symmetric numeric matrix.}
 }
 \value{
-Numeric vector.
+Numeric vector of eigenvalues.
 }
 \description{
-Calculates the eigenvalues of a symmetric matrix.
+Computes all eigenvalues of a symmetric matrix (in ascending order).
 }

@@ -20,11 +20,22 @@ test_that("Test linear regression.", {
   expect_equal(se_pkg, se_lm, ignore_attr = TRUE)
   
   sigma2_lm <- sigma(fit_lm)^2
-  sigma2_pkg <- fit_pkg$sigma
+  sigma2_pkg <- fit_pkg$sigma2
   expect_equal(sigma2_pkg, sigma2_lm, ignore_attr = TRUE)
-  
 })
 
+test_that("FitOLS errors when n <= p", {
+  y <- c(1, 2)
+  X <- cbind(1, c(1, 2))
+  expect_error(FitOLS(y, X), "Need n > p")
+})
+
+test_that("FitWLS errors when n <= p", {
+  y <- c(1, 2)
+  X <- cbind(1, c(1, 2))
+  w <- c(1, 1)
+  expect_error(FitWLS(y, X, w), "Need n > p")
+})
 
 test_that("Test weighted linear regression.", {
   
@@ -49,7 +60,6 @@ test_that("Test weighted linear regression.", {
   expect_equal(se_pkg, se_lm, ignore_attr = TRUE)
   
   sigma2_lm <- sigma(fit_lm)^2
-  sigma2_pkg <- fit_pkg$sigma
+  sigma2_pkg <- fit_pkg$sigma2
   expect_equal(sigma2_pkg, sigma2_lm, ignore_attr = TRUE)
-  
 })

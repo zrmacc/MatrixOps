@@ -167,6 +167,87 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// Chol
+SEXP Chol(const arma::mat A);
+RcppExport SEXP _MatrixOps_Chol(SEXP ASEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const arma::mat >::type A(ASEXP);
+    rcpp_result_gen = Rcpp::wrap(Chol(A));
+    return rcpp_result_gen;
+END_RCPP
+}
+// InvSym
+SEXP InvSym(const arma::mat A);
+RcppExport SEXP _MatrixOps_InvSym(SEXP ASEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const arma::mat >::type A(ASEXP);
+    rcpp_result_gen = Rcpp::wrap(InvSym(A));
+    return rcpp_result_gen;
+END_RCPP
+}
+// Rank
+int Rank(const arma::mat A, Rcpp::Nullable<double> tol);
+RcppExport SEXP _MatrixOps_Rank(SEXP ASEXP, SEXP tolSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const arma::mat >::type A(ASEXP);
+    Rcpp::traits::input_parameter< Rcpp::Nullable<double> >::type tol(tolSEXP);
+    rcpp_result_gen = Rcpp::wrap(Rank(A, tol));
+    return rcpp_result_gen;
+END_RCPP
+}
+// SVD
+SEXP SVD(const arma::mat A);
+RcppExport SEXP _MatrixOps_SVD(SEXP ASEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const arma::mat >::type A(ASEXP);
+    rcpp_result_gen = Rcpp::wrap(SVD(A));
+    return rcpp_result_gen;
+END_RCPP
+}
+// QR
+SEXP QR(const arma::mat A);
+RcppExport SEXP _MatrixOps_QR(SEXP ASEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const arma::mat >::type A(ASEXP);
+    rcpp_result_gen = Rcpp::wrap(QR(A));
+    return rcpp_result_gen;
+END_RCPP
+}
+// Kron
+SEXP Kron(const arma::mat A, const arma::mat B);
+RcppExport SEXP _MatrixOps_Kron(SEXP ASEXP, SEXP BSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const arma::mat >::type A(ASEXP);
+    Rcpp::traits::input_parameter< const arma::mat >::type B(BSEXP);
+    rcpp_result_gen = Rcpp::wrap(Kron(A, B));
+    return rcpp_result_gen;
+END_RCPP
+}
+// Mahal
+SEXP Mahal(const arma::mat X, const arma::vec mu, const arma::mat Sigma);
+RcppExport SEXP _MatrixOps_Mahal(SEXP XSEXP, SEXP muSEXP, SEXP SigmaSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const arma::mat >::type X(XSEXP);
+    Rcpp::traits::input_parameter< const arma::vec >::type mu(muSEXP);
+    Rcpp::traits::input_parameter< const arma::mat >::type Sigma(SigmaSEXP);
+    rcpp_result_gen = Rcpp::wrap(Mahal(X, mu, Sigma));
+    return rcpp_result_gen;
+END_RCPP
+}
 // LogSumExp
 SEXP LogSumExp(const arma::vec x, const bool cum);
 RcppExport SEXP _MatrixOps_LogSumExp(SEXP xSEXP, SEXP cumSEXP) {
@@ -176,6 +257,17 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< const arma::vec >::type x(xSEXP);
     Rcpp::traits::input_parameter< const bool >::type cum(cumSEXP);
     rcpp_result_gen = Rcpp::wrap(LogSumExp(x, cum));
+    return rcpp_result_gen;
+END_RCPP
+}
+// Softmax
+SEXP Softmax(const arma::vec x);
+RcppExport SEXP _MatrixOps_Softmax(SEXP xSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< const arma::vec >::type x(xSEXP);
+    rcpp_result_gen = Rcpp::wrap(Softmax(x));
     return rcpp_result_gen;
 END_RCPP
 }
@@ -194,7 +286,15 @@ static const R_CallMethodDef CallEntries[] = {
     {"_MatrixOps_MatQF", (DL_FUNC) &_MatrixOps_MatQF, 2},
     {"_MatrixOps_SchurC", (DL_FUNC) &_MatrixOps_SchurC, 3},
     {"_MatrixOps_Tr", (DL_FUNC) &_MatrixOps_Tr, 1},
+    {"_MatrixOps_Chol", (DL_FUNC) &_MatrixOps_Chol, 1},
+    {"_MatrixOps_InvSym", (DL_FUNC) &_MatrixOps_InvSym, 1},
+    {"_MatrixOps_Rank", (DL_FUNC) &_MatrixOps_Rank, 2},
+    {"_MatrixOps_SVD", (DL_FUNC) &_MatrixOps_SVD, 1},
+    {"_MatrixOps_QR", (DL_FUNC) &_MatrixOps_QR, 1},
+    {"_MatrixOps_Kron", (DL_FUNC) &_MatrixOps_Kron, 2},
+    {"_MatrixOps_Mahal", (DL_FUNC) &_MatrixOps_Mahal, 3},
     {"_MatrixOps_LogSumExp", (DL_FUNC) &_MatrixOps_LogSumExp, 2},
+    {"_MatrixOps_Softmax", (DL_FUNC) &_MatrixOps_Softmax, 1},
     {NULL, NULL, 0}
 };
 
