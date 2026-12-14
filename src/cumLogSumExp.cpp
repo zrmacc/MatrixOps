@@ -20,6 +20,11 @@ SEXP LogSumExp(const arma::vec x, const bool cum = false) {
     if (cum) return Rcpp::wrap(x);
     return Rcpp::wrap(R_NegInf);
   }
+  if (!cum && !x.has_nan()) {
+    const double m = x.max();
+    if (!std::isfinite(m)) return Rcpp::wrap(m);
+    return Rcpp::wrap(m + std::log(arma::accu(arma::exp(x - m))));
+  }
   const arma::vec y = arma::sort(x, "descend");
   arma::vec S = y(0) * arma::ones(J);
   for (int j = 0; j < (J - 1); j++) {
