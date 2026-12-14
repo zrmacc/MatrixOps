@@ -1,9 +1,9 @@
 Package: MatrixOps
 Title: Fast Matrix Operations via RcppArmadillo
-Version: 0.0.4
-Date: 2026-03-02
-Author: Zachary McCaw [aut, cre]
-Maintainer: Zachary McCaw <zmccaw@alumni.harvard.edu>
+Version: 0.0.5
+Date: 2026-12-13
+Authors@R: person("Zachary", "McCaw", email = "zmccaw@alumni.harvard.edu",
+    role = c("aut", "cre"))
 Description: Efficient matrix operations implemented in C++ using Rcpp and
     Armadillo. Provides determinant, inverse, inner/outer products, quadratic
     form, trace, Schur complement, covariance/correlation, eigenvalues for
