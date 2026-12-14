@@ -14,8 +14,8 @@ Lp norms, numerically stable log-sum-exp, and OLS/WLS linear regression.
 \seealso{
 Useful links:
 \itemize{
-  \item \url{https://github.com/zrmccaw/MatrixOps}
-  \item Report bugs at \url{https://github.com/zrmccaw/MatrixOps/issues}
+  \item \url{https://github.com/zrmacc/MatrixOps}
+  \item Report bugs at \url{https://github.com/zrmacc/MatrixOps/issues}
 }
 
 }
