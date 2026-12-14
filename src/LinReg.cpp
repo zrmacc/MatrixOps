@@ -55,6 +55,10 @@ SEXP FitOLS(const arma::colvec y, const arma::mat X) {
 //' @export
 // [[Rcpp::export]]
 SEXP FitWLS(const arma::vec y, const arma::mat X, const arma::vec w) {
+  if (X.n_rows != y.n_elem || w.n_elem != y.n_elem ||
+      !w.is_finite() || arma::any(w < 0)) {
+    Rcpp::stop("Expected one response and one finite nonnegative weight per row.");
+  }
   const int n = X.n_rows;
   const int p = X.n_cols;
   const int df = n - p;

@@ -16,9 +16,17 @@
 // [[Rcpp::export]]
 SEXP LogSumExp(const arma::vec x, const bool cum = false) {
   const int J = x.n_elem;
+  if (!J) {
+    if (cum) return Rcpp::wrap(x);
+    return Rcpp::wrap(R_NegInf);
+  }
   const arma::vec y = arma::sort(x, "descend");
   arma::vec S = y(0) * arma::ones(J);
   for (int j = 0; j < (J - 1); j++) {
+    if (!std::isfinite(S(j))) {
+      S(j + 1) = S(j);
+      continue;
+    }
     S(j + 1) =
       fmax(y(j + 1), S(j)) + log1p(exp(-fabs(y(j + 1) - S(j))));
   }
